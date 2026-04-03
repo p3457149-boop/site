@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бюджетный квиз: 13 уровней</title>
+
+    <!-- ✅ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- ✅ Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* === 🎨 ЦВЕТОВАЯ ПАЛИТРА === */
+        :root {
+            --color-purple-dark: #6B4C9A;
+            --color-purple-solid: #5A3F85;
+            --color-pink-dark: #D476A8;
+            --color-white: #FFFFFF;
+            --color-lavender: #E6E1F0;
+            --color-success: #28A745;
+            --color-danger: #DC3545;
+        }
+
+        body {
+            background: linear-gradient(-45deg, var(--color-purple-dark), var(--color-pink-dark), #9B7EBD, #E8A6C9);
+            background-size: 500% 500%;
+            animation: gradientShift 20s ease infinite;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .navbar-brand,
+        .btn,
+        .badge {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .main-container {
+            padding: 60px 20px;
+            min-height: calc(100vh - 76px);
+        }
+
+        .game-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--color-lavender);
+            min-height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.15rem;
+            background: var(--color-white);
+            border-radius: 15px;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(107, 76, 154, 0.25);
+            border-color: var(--color-purple-dark);
+        }
+
+        .game-card.correct {
+            animation: pulse 0.5s ease;
+        }
+
+        .game-card.incorrect {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px);
+            }
+
+            75% {
+                transform: translateX(10px);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        #stars div {
+            animation: twinkle 2s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: scale(1.2);
+            }
+        }
+
+        .difficulty-badge {
+            font-family: 'Roboto', sans-serif;
+            font-size: 0.85rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .difficulty-easy {
+            background: #D4EDDA;
+            color: #155724;
+            border: 2px solid #28A745;
+        }
+
+        .difficulty-medium {
+            background: #FFF3CD;
+            color: #856404;
+            border: 2px solid #FFC107;
+        }
+
+        .difficulty-hard {
+            background: #F8D7DA;
+            color: #721c24;
+            border: 2px solid #DC3545;
+        }
+
+        .difficulty-expert {
+            background: #D1ECF1;
+            color: #0c5460;
+            border: 2px solid #17A2B8;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, var(--color-purple-dark), var(--color-pink-dark));
+            border: none;
+            padding: 1rem 4rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 25px rgba(107, 76, 154, 0.4);
+        }
+
+        .btn-start:hover {
+            transform: translateY(-3px);
+            color: white;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, var(--color-success), #20C997);
+            border: none;
+            padding: 0.9rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            border-radius: 30px;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .modal-content {
+            border-radius: 1.5rem;
+            border: none;
+            background: var(--color-white);
+        }
+
+        .modal-header {
+            border-bottom: 3px solid var(--color-purple-dark);
+            border-radius: 1.5rem 1.5rem 0 0 !important;
+            background: var(--color-lavender);
+        }
+
+        .explanation-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #2D2D2D;
+        }
+
+        .game-card-interface {
+            background: var(--color-white);
+            border-radius: 2rem;
+            border: none;
+            box-shadow: 0 20px 60px rgba(107, 76, 154, 0.3);
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .card-header-custom {
+            background-color: var(--color-purple-solid);
+            border-radius: 2rem 2rem 0 0 !important;
+            color: white;
+            padding: 1.5rem 2rem;
+        }
+
+        .carousel-item img {
+            height: 400px;
+            object-fit: cover;
+            border-radius: 1rem;
+            width: 100%;
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            filter: invert(1);
+        }
+
+        /* === 🖼️ СТИЛИ ДЛЯ ФИНАЛЬНЫХ КАРТИНОК === */
+        .final-images-container {
+            margin-top: 2.5rem;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, var(--color-lavender), #F5D5E8);
+            border-radius: 1.5rem;
+            border: 3px solid rgba(107, 76, 154, 0.3);
+        }
+
+        .final-images-container h5 {
+            font-family: 'Roboto', sans-serif;
+            color: var(--color-purple-dark);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            font-size: 1.3rem;
+            text-align: center;
+        }
+
+        .final-image-block {
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            height: 100%;
+            background: white;
+        }
+
+        .final-image-block:hover {
+            transform: translateY(-5px);
+        }
+
+        .final-image-block img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .final-image-caption {
+            padding: 1.2rem;
+            background: white;
+            text-align: center;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 600;
+            color: var(--color-purple-dark);
+            font-size: 1.05rem;
+        }
+
+        @media (max-width: 768px) {
+            .game-card {
+                min-height: 130px;
+                font-size: 1rem;
+            }
+
+            .carousel-item img {
+                height: 250px;
+            }
+
+            .game-card-interface {
+                max-width: 100%;
+            }
+
+            .card-header-custom {
+                padding: 1rem;
+            }
+
+            .final-image-block img {
+                height: 180px;
+            }
+
+            .final-images-container {
+                padding: 1.5rem;
+            }
+        }
+
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(107, 76, 154, 0.15);
+        }
+
+        .navbar-brand {
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--color-purple-dark) !important;
+        }
+
+        /* === 📋 СТИЛИ ДЛЯ ИНСТРУКЦИЙ === */
+        .instructions-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .instructions-list li {
+            padding: 1rem 0;
+            padding-left: 3rem;
+            position: relative;
+            font-size: 1.1rem;
+            border-bottom: 1px solid rgba(107, 76, 154, 0.1);
+            line-height: 1.5;
+        }
+
+        .instructions-list li:last-child {
+            border-bottom: none;
+        }
+
+        .instructions-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 1rem;
+            width: 2rem;
+            height: 2rem;
+            background: linear-gradient(135deg, var(--color-purple-dark), var(--color-pink-dark));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .instruction-highlight {
+            background: linear-gradient(135deg, rgba(107, 76, 154, 0.1), rgba(212, 118, 168, 0.1));
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">💰 БюджетКвиз</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#">🏠 Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal"
+                            data-bs-target="#rulesModal">📋 Правила</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" id="resetGame">🔄 Заново</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge px-3 py-2 fs-6" style="background: var(--color-purple-dark);">
+                        Очки: <span id="score" class="fw-bold">0</span>/13
+                    </span>
+                    <span class="text-secondary fw-medium" style="font-family: 'Roboto', sans-serif;">
+                        Раунд: <span id="round" class="fw-bold" style="color: var(--color-purple-dark);">1</span>/13
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="stars" class="position-fixed top-0 start-0 w-100 h-100" style="pointer-events: none; z-index: 0;"></div>
+
+    <div class="container main-container position-relative" style="z-index: 1;">
+
+        <!-- 🎬 СТАРТОВЫЙ ЭКРАН -->
+        <div id="startScreen" class="d-flex align-items-center justify-content-center">
+            <div class="card game-card-interface">
+                <div class="card-body p-5">
+                    <h1 class="card-title fw-bold mb-4 text-center"
+                        style="font-family: 'Roboto', sans-serif; font-weight: 900; color: var(--color-purple-dark); font-size: 3rem;">
+                        🎯 Найди лишнее!
+                    </h1>
+                    <p class="card-text lead mb-5 text-center" style="font-size: 1.3rem; color: #555;">
+                        13 раундов с возрастающей сложностью.<br>
+                        Проверь свои знания бюджетной системы!
+                    </p>
+
+                    <!-- ✅ ПОДРОБНЫЕ ИНСТРУКЦИИ -->
+                    <div class="alert mb-5"
+                        style="background: linear-gradient(135deg, #FDF8FC, #E6E1F0); border: 3px solid var(--color-purple-dark); border-radius: 1rem;">
+                        <h4 class="mb-4 fw-bold text-center"
+                            style="font-family: 'Roboto', sans-serif; color: var(--color-purple-dark); font-size: 1.6rem;">
+                            📋 Как играть:
+                        </h4>
+                        <ul class="instructions-list mb-0">
+                            <li>
+                                <strong>Внимательно изучи тему раунда</strong> и картинку — они подскажут направление и
+                                контекст вопроса
+                            </li>
+                            <li>
+                                <strong>Прочитай все 4 варианта ответа</strong> — среди них есть <span
+                                    class="instruction-highlight">один лишний элемент</span>, который не относится к
+                                теме
+                            </li>
+                            <li>
+                                <strong>Нажми на карточку</strong>, которая <span class="instruction-highlight">НЕ
+                                    соответствует теме</span> (например, среди доходов бюджета — личная покупка игрушки)
+                            </li>
+                            <li>
+                                <strong>Получи +1 очко</strong> за правильный ответ и переходи к следующему раунду с
+                                пояснением
+                            </li>
+                            <li>
+                                <strong>Пройди все 13 уровней</strong> от простого к экспертному и набери максимум
+                                баллов!
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="row g-3 justify-content-center mb-5">
+                        <div class="col-3 text-center">
+                            <span class="difficulty-badge difficulty-easy d-block mb-1">Легко</span>
+                            <small class="text-muted">1-3</small>
+                        </div>
+                        <div class="col-3 text-center">
+                            <span class="difficulty-badge difficulty-medium d-block mb-1">Средне</span>
+                            <small class="text-muted">4-7</small>
+                        </div>
+                        <div class="col-3 text-center">
+                            <span class="difficulty-badge difficulty-hard d-block mb-1">Сложно</span>
+                            <small class="text-muted">8-10</small>
+                        </div>
+                        <div class="col-3 text-center">
+                            <span class="difficulty-badge difficulty-expert d-block mb-1">Эксперт</span>
+                            <small class="text-muted">11-13</small>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn btn-start" id="startBtn">🚀 Начать игру</button>
+                    </div>
+                    <p class="text-center text-muted small mt-3 mb-0">
+                        💡 Совет: начинайте внимательно — первые раунды помогут вникнуть в тему!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🎮 ИГРОВОЙ ЭКРАН -->
+        <div id="gameScreen" class="hidden">
+            <div class="card game-card-interface">
+                <div
+                    class="card-header card-header-custom d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                    <h4 class="mb-0 fw-bold" id="roundTheme"
+                        style="font-family: 'Roboto', sans-serif; font-size: 1.4rem;">📊 Тема раунда</h4>
+                    <span class="difficulty-badge" id="difficultyBadge">Легко</span>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <!-- КАРУСЕЛЬ С ОДНОЙ КАРТИНКОЙ -->
+                    <div id="gameCarousel" class="carousel slide mb-4 shadow rounded-4 overflow-hidden"
+                        data-bs-ride="false">
+                        <div class="carousel-inner" id="carouselInner">
+                            <!-- Картинка вставляется через JS -->
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#gameCarousel"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#gameCarousel"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+
+                    <p class="text-center mb-4" style="font-size: 1.3rem; color: #555; font-weight: 600;">
+                        👆 Выбери элемент, который <strong>НЕ относится</strong> к теме:
+                    </p>
+
+                    <!-- Сетка ответов -->
+                    <div class="row g-4" id="cardsContainer">
+                        <!-- Карточки генерируются JS -->
+                    </div>
+
+                    <div class="text-center mt-5">
+                        <button class="btn btn-next hidden" id="nextBtn">Следующий раунд →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🏆 ЭКРАН РЕЗУЛЬТАТОВ С КАРТИНКАМИ -->
+        <div id="resultScreen" class="hidden d-flex align-items-center justify-content-center">
+            <div class="card game-card-interface text-center">
+                <div class="card-body p-5">
+                    <h1 class="card-title fw-bold mb-4"
+                        style="font-family: 'Roboto', sans-serif; font-weight: 900; color: var(--color-purple-dark); font-size: 2.5rem;">
+                        🎉 Игра окончена!
+                    </h1>
+                    <div class="display-4 fw-bold mb-3" style="color: var(--color-success);">
+                        Ваш счёт: <span id="finalScore">0</span>/13
+                    </div>
+                    <p class="lead mb-4" id="resultMessage" style="color: #555; font-size: 1.2rem;"></p>
+
+                    <div class="mb-4">
+                        <span class="badge px-4 py-2 fs-5"
+                            style="background: linear-gradient(135deg, var(--color-purple-dark), var(--color-pink-dark)); font-family: 'Roboto', sans-serif;">
+                            🏆 Уровень: <span id="finalLevel" class="fw-bold">Новичок</span>
+                        </span>
+                    </div>
+
+                    <!-- ✅ БЛОК С КАРТИНКАМИ (динамически меняется) -->
+                    <div class="final-images-container" id="finalImagesBlock">
+                        <h5>🎨 Ваш результат:</h5>
+                        <div class="row g-4" id="finalImagesContainer">
+                            <!-- Картинки вставляются через JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-5">
+                        <button class="btn btn-start" id="restartBtn">🔄 Сыграть ещё раз</button>
+                        <button class="btn btn-outline-secondary px-4 py-3" id="backToStartBtn">🏠 В меню</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Модальные окна -->
+    <div class="modal fade" id="explanationModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header" id="modalHeader">
+                    <h5 class="modal-title fw-bold" id="modalTitle">✅ Правильно!</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="explanation-text" id="modalExplanation"></p>
+                    <div class="alert mt-3" id="modalFeedback"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-next" data-bs-dismiss="modal" id="modalNextBtn">Продолжить
+                        →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="rulesModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">📋 Правила</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body explanation-text">
+                    <p>Найди элемент, который НЕ соответствует теме.</p>
+                    <p><strong>Пример:</strong> Тема «Доходы». Карточки: «Налоги», «Пошлины», «Покупка игрушки» ✅.</p>
+                    <p class="mb-0">Максимум — 13 очков.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // === 🎮 ДАННЫЕ ИГРЫ ===
+        const gameData = [
+            {
+                theme: "💰 Доходы бюджета",
+                difficulty: "easy",
+                image: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221600%22%20height=%22900%22%20viewBox=%220%200%201600%20900%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id=%22bg%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%220%25%22%20stop-color=%22%230f766e%22/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%2314b8a6%22/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%3Cfilter%20id=%22shadow%22%20x=%22-20%25%22%20y=%22-20%25%22%20width=%22140%25%22%20height=%22140%25%22%3E%0A%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx=%220%22%20dy=%2218%22%20stdDeviation=%2228%22%20flood-color=%22rgba(0,0,0,0.28)%22/%3E%0A%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width=%221600%22%20height=%22900%22%20fill=%22url(%23bg)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221380%22%20cy=%22140%22%20r=%22180%22%20fill=%22rgba(255,255,255,0.10)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%22180%22%20cy=%22760%22%20r=%22220%22%20fill=%22rgba(255,255,255,0.08)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221250%22%20cy=%22760%22%20r=%2290%22%20fill=%22rgba(255,255,255,0.12)%22/%3E%0A%20%20%20%20%3Crect%20x=%22120%22%20y=%22120%22%20rx=%2242%22%20ry=%2242%22%20width=%221360%22%20height=%22660%22%20fill=%22rgba(255,255,255,0.16)%22%20stroke=%22rgba(255,255,255,0.26)%22%20stroke-width=%223%22%20filter=%22url(%23shadow)%22/%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22285%22%20text-anchor=%22middle%22%20font-size=%22170%22%20font-family=%22Segoe%20UI%20Emoji,%20Apple%20Color%20Emoji,%20Noto%20Color%20Emoji%22%3E%F0%9F%92%B0%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22430%22%20text-anchor=%22middle%22%20font-size=%2276%22%20font-weight=%22700%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22%23ffffff%22%3E%F0%9F%92%B0%20%D0%94%D0%BE%D1%85%D0%BE%D0%B4%D1%8B%20%D0%B1%D1%8E%D0%B4%D0%B6%D0%B5%D1%82%D0%B0%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22530%22%20text-anchor=%22middle%22%20font-size=%2240%22%20font-weight=%22500%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.92)%22%3E%D0%9D%D0%B0%D0%BB%D0%BE%D0%B3%D0%B8%20%E2%80%A2%20%D0%90%D0%BA%D1%86%D0%B8%D0%B7%D1%8B%20%E2%80%A2%20%D0%A8%D1%82%D1%80%D0%B0%D1%84%D1%8B%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22655%22%20text-anchor=%22middle%22%20font-size=%2234%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.86)%22%3E%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%BA%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%83%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+                options: [
+                    { text: "Налоги с зарплаты", isOdd: false },
+                    { text: "🎁 Подарок на день рождения", isOdd: true, explanation: "Подарок — это личное, а не доход государства." },
+                    { text: "Штрафы за нарушения", isOdd: false },
+                    { text: "Акцизы на бензин", isOdd: false }
+                ]
+            },
+            {
+                theme: "💸 Расходы бюджета",
+                difficulty: "easy",
+                image: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221600%22%20height=%22900%22%20viewBox=%220%200%201600%20900%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id=%22bg%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%220%25%22%20stop-color=%22%237c3aed%22/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23c026d3%22/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%3Cfilter%20id=%22shadow%22%20x=%22-20%25%22%20y=%22-20%25%22%20width=%22140%25%22%20height=%22140%25%22%3E%0A%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx=%220%22%20dy=%2218%22%20stdDeviation=%2228%22%20flood-color=%22rgba(0,0,0,0.28)%22/%3E%0A%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width=%221600%22%20height=%22900%22%20fill=%22url(%23bg)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221380%22%20cy=%22140%22%20r=%22180%22%20fill=%22rgba(255,255,255,0.10)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%22180%22%20cy=%22760%22%20r=%22220%22%20fill=%22rgba(255,255,255,0.08)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221250%22%20cy=%22760%22%20r=%2290%22%20fill=%22rgba(255,255,255,0.12)%22/%3E%0A%20%20%20%20%3Crect%20x=%22120%22%20y=%22120%22%20rx=%2242%22%20ry=%2242%22%20width=%221360%22%20height=%22660%22%20fill=%22rgba(255,255,255,0.16)%22%20stroke=%22rgba(255,255,255,0.26)%22%20stroke-width=%223%22%20filter=%22url(%23shadow)%22/%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22285%22%20text-anchor=%22middle%22%20font-size=%22170%22%20font-family=%22Segoe%20UI%20Emoji,%20Apple%20Color%20Emoji,%20Noto%20Color%20Emoji%22%3E%F0%9F%92%B8%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22430%22%20text-anchor=%22middle%22%20font-size=%2276%22%20font-weight=%22700%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22%23ffffff%22%3E%F0%9F%92%B8%20%D0%A0%D0%B0%D1%81%D1%85%D0%BE%D0%B4%D1%8B%20%D0%B1%D1%8E%D0%B4%D0%B6%D0%B5%D1%82%D0%B0%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22530%22%20text-anchor=%22middle%22%20font-size=%2240%22%20font-weight=%22500%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.92)%22%3E%D0%A8%D0%BA%D0%BE%D0%BB%D1%8B%20%E2%80%A2%20%D0%91%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8B%20%E2%80%A2%20%D0%97%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D1%8B%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22655%22%20text-anchor=%22middle%22%20font-size=%2234%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.86)%22%3E%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%BA%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%83%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+                options: [
+                    { text: "Зарплата учителям", isOdd: false },
+                    { text: "Ремонт школы", isOdd: false },
+                    { text: "🎮 Покупка игры для телефона", isOdd: true, explanation: "Личный расход, а не государственный." },
+                    { text: "Лекарства для больниц", isOdd: false }
+                ]
+            },
+            {
+                theme: "🏛️ Бюджетные учреждения",
+                difficulty: "easy",
+                image: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221600%22%20height=%22900%22%20viewBox=%220%200%201600%20900%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id=%22bg%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%220%25%22%20stop-color=%22%231d4ed8%22/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%2360a5fa%22/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%3Cfilter%20id=%22shadow%22%20x=%22-20%25%22%20y=%22-20%25%22%20width=%22140%25%22%20height=%22140%25%22%3E%0A%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx=%220%22%20dy=%2218%22%20stdDeviation=%2228%22%20flood-color=%22rgba(0,0,0,0.28)%22/%3E%0A%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width=%221600%22%20height=%22900%22%20fill=%22url(%23bg)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221380%22%20cy=%22140%22%20r=%22180%22%20fill=%22rgba(255,255,255,0.10)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%22180%22%20cy=%22760%22%20r=%22220%22%20fill=%22rgba(255,255,255,0.08)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221250%22%20cy=%22760%22%20r=%2290%22%20fill=%22rgba(255,255,255,0.12)%22/%3E%0A%20%20%20%20%3Crect%20x=%22120%22%20y=%22120%22%20rx=%2242%22%20ry=%2242%22%20width=%221360%22%20height=%22660%22%20fill=%22rgba(255,255,255,0.16)%22%20stroke=%22rgba(255,255,255,0.26)%22%20stroke-width=%223%22%20filter=%22url(%23shadow)%22/%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22285%22%20text-anchor=%22middle%22%20font-size=%22170%22%20font-family=%22Segoe%20UI%20Emoji,%20Apple%20Color%20Emoji,%20Noto%20Color%20Emoji%22%3E%F0%9F%8F%9B%EF%B8%8F%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22430%22%20text-anchor=%22middle%22%20font-size=%2276%22%20font-weight=%22700%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22%23ffffff%22%3E%F0%9F%8F%9B%EF%B8%8F%20%D0%91%D1%8E%D0%B4%D0%B6%D0%B5%D1%82%D0%BD%D1%8B%D0%B5%20%D1%83%D1%87%D1%80%D0%B5%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22530%22%20text-anchor=%22middle%22%20font-size=%2240%22%20font-weight=%22500%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.92)%22%3E%D0%9F%D0%BE%D0%BB%D0%B8%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D0%B0%20%E2%80%A2%20%D0%9C%D1%83%D0%B7%D0%B5%D0%B9%20%E2%80%A2%20%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22655%22%20text-anchor=%22middle%22%20font-size=%2234%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.86)%22%3E%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%BA%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%83%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+                options: [
+                    { text: "Городская поликлиника", isOdd: false },
+                    { text: "Государственный музей", isOdd: false },
+                    { text: "🛍️ Частный супермаркет", isOdd: true, explanation: "Частный бизнес, а не бюджетное учреждение." },
+                    { text: "Муниципальная библиотека", isOdd: false }
+                ]
+            },
+            {
+                theme: "📈 Налоговые доходы",
+                difficulty: "medium",
+                image: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221600%22%20height=%22900%22%20viewBox=%220%200%201600%20900%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id=%22bg%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23065f46%22/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%2322c55e%22/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%3Cfilter%20id=%22shadow%22%20x=%22-20%25%22%20y=%22-20%25%22%20width=%22140%25%22%20height=%22140%25%22%3E%0A%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx=%220%22%20dy=%2218%22%20stdDeviation=%2228%22%20flood-color=%22rgba(0,0,0,0.28)%22/%3E%0A%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width=%221600%22%20height=%22900%22%20fill=%22url(%23bg)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221380%22%20cy=%22140%22%20r=%22180%22%20fill=%22rgba(255,255,255,0.10)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%22180%22%20cy=%22760%22%20r=%22220%22%20fill=%22rgba(255,255,255,0.08)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221250%22%20cy=%22760%22%20r=%2290%22%20fill=%22rgba(255,255,255,0.12)%22/%3E%0A%20%20%20%20%3Crect%20x=%22120%22%20y=%22120%22%20rx=%2242%22%20ry=%2242%22%20width=%221360%22%20height=%22660%22%20fill=%22rgba(255,255,255,0.16)%22%20stroke=%22rgba(255,255,255,0.26)%22%20stroke-width=%223%22%20filter=%22url(%23shadow)%22/%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22285%22%20text-anchor=%22middle%22%20font-size=%22170%22%20font-family=%22Segoe%20UI%20Emoji,%20Apple%20Color%20Emoji,%20Noto%20Color%20Emoji%22%3E%F0%9F%93%88%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22430%22%20text-anchor=%22middle%22%20font-size=%2276%22%20font-weight=%22700%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22%23ffffff%22%3E%F0%9F%93%88%20%D0%9D%D0%B0%D0%BB%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%B4%D0%BE%D1%85%D0%BE%D0%B4%D1%8B%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22530%22%20text-anchor=%22middle%22%20font-size=%2240%22%20font-weight=%22500%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.92)%22%3E%D0%9D%D0%94%D0%A4%D0%9B%20%E2%80%A2%20%D0%9D%D0%94%D0%A1%20%E2%80%A2%20%D0%98%D0%BC%D1%83%D1%89%D0%B5%D1%81%D1%82%D0%B2%D0%BE%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22655%22%20text-anchor=%22middle%22%20font-size=%2234%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.86)%22%3E%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%BA%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%83%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+                options: [
+                    { text: "НДФЛ", isOdd: false },
+                    { text: "НДС", isOdd: false },
+                    { text: "💌 Денежный перевод от друга", isOdd: true, explanation: "Частная транзакция, не налог." },
+                    { text: "Налог на имущество", isOdd: false }
+                ]
+            },
+            {
+                theme: "🔁 Безвозмездные поступления",
+                difficulty: "medium",
+                image: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221600%22%20height=%22900%22%20viewBox=%220%200%201600%20900%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id=%22bg%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%220%25%22%20stop-color=%22%237c2d12%22/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23fb923c%22/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%3Cfilter%20id=%22shadow%22%20x=%22-20%25%22%20y=%22-20%25%22%20width=%22140%25%22%20height=%22140%25%22%3E%0A%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx=%220%22%20dy=%2218%22%20stdDeviation=%2228%22%20flood-color=%22rgba(0,0,0,0.28)%22/%3E%0A%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width=%221600%22%20height=%22900%22%20fill=%22url(%23bg)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221380%22%20cy=%22140%22%20r=%22180%22%20fill=%22rgba(255,255,255,0.10)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%22180%22%20cy=%22760%22%20r=%22220%22%20fill=%22rgba(255,255,255,0.08)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221250%22%20cy=%22760%22%20r=%2290%22%20fill=%22rgba(255,255,255,0.12)%22/%3E%0A%20%20%20%20%3Crect%20x=%22120%22%20y=%22120%22%20rx=%2242%22%20ry=%2242%22%20width=%221360%22%20height=%22660%22%20fill=%22rgba(255,255,255,0.16)%22%20stroke=%22rgba(255,255,255,0.26)%22%20stroke-width=%223%22%20filter=%22url(%23shadow)%22/%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22285%22%20text-anchor=%22middle%22%20font-size=%22170%22%20font-family=%22Segoe%20UI%20Emoji,%20Apple%20Color%20Emoji,%20Noto%20Color%20Emoji%22%3E%F0%9F%A4%9D%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22430%22%20text-anchor=%22middle%22%20font-size=%2276%22%20font-weight=%22700%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22%23ffffff%22%3E%F0%9F%94%81%20%D0%91%D0%B5%D0%B7%D0%B2%D0%BE%D0%B7%D0%BC%D0%B5%D0%B7%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%BF%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22530%22%20text-anchor=%22middle%22%20font-size=%2240%22%20font-weight=%22500%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.92)%22%3E%D0%A1%D1%83%D0%B1%D1%81%D0%B8%D0%B4%D0%B8%D0%B8%20%E2%80%A2%20%D0%94%D0%BE%D1%82%D0%B0%D1%86%D0%B8%D0%B8%20%E2%80%A2%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%B5%D1%80%D1%82%D1%8B%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22655%22%20text-anchor=%22middle%22%20font-size=%2234%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.86)%22%3E%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%BA%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%83%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+                options: [
+                    { text: "Субсидии из федерального бюджета", isOdd: false },
+                    { text: "Дотации регионам", isOdd: false },
+                    { text: "🎫 Выручка от продажи билетов", isOdd: true, explanation: "Это собственный доход, а не безвозмездная помощь." },
+                    { text: "Межбюджетные трансферты", isOdd: false }
+                ]
+            },
+            {
+                theme: "🏗️ Капитальные расходы",
+                difficulty: "medium",
+                image: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221600%22%20height=%22900%22%20viewBox=%220%200%201600%20900%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id=%22bg%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23334155%22/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%2394a3b8%22/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%3Cfilter%20id=%22shadow%22%20x=%22-20%25%22%20y=%22-20%25%22%20width=%22140%25%22%20height=%22140%25%22%3E%0A%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx=%220%22%20dy=%2218%22%20stdDeviation=%2228%22%20flood-color=%22rgba(0,0,0,0.28)%22/%3E%0A%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width=%221600%22%20height=%22900%22%20fill=%22url(%23bg)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221380%22%20cy=%22140%22%20r=%22180%22%20fill=%22rgba(255,255,255,0.10)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%22180%22%20cy=%22760%22%20r=%22220%22%20fill=%22rgba(255,255,255,0.08)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221250%22%20cy=%22760%22%20r=%2290%22%20fill=%22rgba(255,255,255,0.12)%22/%3E%0A%20%20%20%20%3Crect%20x=%22120%22%20y=%22120%22%20rx=%2242%22%20ry=%2242%22%20width=%221360%22%20height=%22660%22%20fill=%22rgba(255,255,255,0.16)%22%20stroke=%22rgba(255,255,255,0.26)%22%20stroke-width=%223%22%20filter=%22url(%23shadow)%22/%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22285%22%20text-anchor=%22middle%22%20font-size=%22170%22%20font-family=%22Segoe%20UI%20Emoji,%20Apple%20Color%20Emoji,%20Noto%20Color%20Emoji%22%3E%F0%9F%8F%97%EF%B8%8F%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22430%22%20text-anchor=%22middle%22%20font-size=%2276%22%20font-weight=%22700%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22%23ffffff%22%3E%F0%9F%8F%97%EF%B8%8F%20%D0%9A%D0%B0%D0%BF%D0%B8%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D1%80%D0%B0%D1%81%D1%85%D0%BE%D0%B4%D1%8B%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22530%22%20text-anchor=%22middle%22%20font-size=%2240%22%20font-weight=%22500%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.92)%22%3E%D0%A1%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%BE%20%E2%80%A2%20%D0%9E%D0%B1%D0%BE%D1%80%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%E2%80%A2%20%D0%A0%D0%B5%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22655%22%20text-anchor=%22middle%22%20font-size=%2234%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.86)%22%3E%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%BA%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%83%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+                options: [
+                    { text: "Строительство школы", isOdd: false },
+                    { text: "Закупка оборудования", isOdd: false },
+                    { text: "🧃 Оплата коммуналки офиса", isOdd: true, explanation: "Это текущий расход, а не капитальный." },
+                    { text: "Реконструкция моста", isOdd: false }
+                ]
+            },
+            {
+                theme: "👥 Социальные расходы",
+                difficulty: "medium",
+                image: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221600%22%20height=%22900%22%20viewBox=%220%200%201600%20900%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id=%22bg%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%220%25%22%20stop-color=%22%239d174d%22/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23f472b6%22/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%3Cfilter%20id=%22shadow%22%20x=%22-20%25%22%20y=%22-20%25%22%20width=%22140%25%22%20height=%22140%25%22%3E%0A%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx=%220%22%20dy=%2218%22%20stdDeviation=%2228%22%20flood-color=%22rgba(0,0,0,0.28)%22/%3E%0A%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width=%221600%22%20height=%22900%22%20fill=%22url(%23bg)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221380%22%20cy=%22140%22%20r=%22180%22%20fill=%22rgba(255,255,255,0.10)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%22180%22%20cy=%22760%22%20r=%22220%22%20fill=%22rgba(255,255,255,0.08)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221250%22%20cy=%22760%22%20r=%2290%22%20fill=%22rgba(255,255,255,0.12)%22/%3E%0A%20%20%20%20%3Crect%20x=%22120%22%20y=%22120%22%20rx=%2242%22%20ry=%2242%22%20width=%221360%22%20height=%22660%22%20fill=%22rgba(255,255,255,0.16)%22%20stroke=%22rgba(255,255,255,0.26)%22%20stroke-width=%223%22%20filter=%22url(%23shadow)%22/%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22285%22%20text-anchor=%22middle%22%20font-size=%22170%22%20font-family=%22Segoe%20UI%20Emoji,%20Apple%20Color%20Emoji,%20Noto%20Color%20Emoji%22%3E%F0%9F%91%A5%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22430%22%20text-anchor=%22middle%22%20font-size=%2276%22%20font-weight=%22700%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22%23ffffff%22%3E%F0%9F%91%A5%20%D0%A1%D0%BE%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D1%80%D0%B0%D1%81%D1%85%D0%BE%D0%B4%D1%8B%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22530%22%20text-anchor=%22middle%22%20font-size=%2240%22%20font-weight=%22500%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.92)%22%3E%D0%9F%D0%B5%D0%BD%D1%81%D0%B8%D0%B8%20%E2%80%A2%20%D0%9F%D0%BE%D1%81%D0%BE%D0%B1%D0%B8%D1%8F%20%E2%80%A2%20%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%BA%D0%B0%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22655%22%20text-anchor=%22middle%22%20font-size=%2234%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.86)%22%3E%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%BA%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%83%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+                options: [
+                    { text: "Пенсии", isOdd: false },
+                    { text: "Пособия по безработице", isOdd: false },
+                    { text: "💼 Премии менеджерам фирм", isOdd: true, explanation: "Выплачиваются из прибыли фирмы, не из бюджета." },
+                    { text: "Субсидии на ЖКХ", isOdd: false }
+                ]
+            },
+            {
+                theme: "📊 Неналоговые доходы",
+                difficulty: "hard",
+                image: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221600%22%20height=%22900%22%20viewBox=%220%200%201600%20900%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id=%22bg%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23312e81%22/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23818cf8%22/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%3Cfilter%20id=%22shadow%22%20x=%22-20%25%22%20y=%22-20%25%22%20width=%22140%25%22%20height=%22140%25%22%3E%0A%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx=%220%22%20dy=%2218%22%20stdDeviation=%2228%22%20flood-color=%22rgba(0,0,0,0.28)%22/%3E%0A%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width=%221600%22%20height=%22900%22%20fill=%22url(%23bg)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221380%22%20cy=%22140%22%20r=%22180%22%20fill=%22rgba(255,255,255,0.10)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%22180%22%20cy=%22760%22%20r=%22220%22%20fill=%22rgba(255,255,255,0.08)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221250%22%20cy=%22760%22%20r=%2290%22%20fill=%22rgba(255,255,255,0.12)%22/%3E%0A%20%20%20%20%3Crect%20x=%22120%22%20y=%22120%22%20rx=%2242%22%20ry=%2242%22%20width=%221360%22%20height=%22660%22%20fill=%22rgba(255,255,255,0.16)%22%20stroke=%22rgba(255,255,255,0.26)%22%20stroke-width=%223%22%20filter=%22url(%23shadow)%22/%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22285%22%20text-anchor=%22middle%22%20font-size=%22170%22%20font-family=%22Segoe%20UI%20Emoji,%20Apple%20Color%20Emoji,%20Noto%20Color%20Emoji%22%3E%F0%9F%93%8A%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22430%22%20text-anchor=%22middle%22%20font-size=%2276%22%20font-weight=%22700%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22%23ffffff%22%3E%F0%9F%93%8A%20%D0%9D%D0%B5%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%B4%D0%BE%D1%85%D0%BE%D0%B4%D1%8B%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22530%22%20text-anchor=%22middle%22%20font-size=%2240%22%20font-weight=%22500%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.92)%22%3E%D0%93%D0%BE%D1%81%D0%B8%D0%BC%D1%83%D1%89%D0%B5%D1%81%D1%82%D0%B2%D0%BE%20%E2%80%A2%20%D0%A8%D1%82%D1%80%D0%B0%D1%84%D1%8B%20%E2%80%A2%20%D0%93%D0%BE%D1%81%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B8%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22655%22%20text-anchor=%22middle%22%20font-size=%2234%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.86)%22%3E%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%BA%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%83%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+                options: [
+                    { text: "Доходы от госимущества", isOdd: false },
+                    { text: "Штрафы и санкции", isOdd: false },
+                    { text: "🎲 Выигрыш в лотерею", isOdd: true, explanation: "Доход гражданина, а не бюджета." },
+                    { text: "Плата за госуслуги", isOdd: false }
+                ]
+            },
+            {
+                theme: "🔐 Бюджетные ассигнования",
+                difficulty: "hard",
+                image: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221600%22%20height=%22900%22%20viewBox=%220%200%201600%20900%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id=%22bg%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%220%25%22%20stop-color=%22%230f172a%22/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23475569%22/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%3Cfilter%20id=%22shadow%22%20x=%22-20%25%22%20y=%22-20%25%22%20width=%22140%25%22%20height=%22140%25%22%3E%0A%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx=%220%22%20dy=%2218%22%20stdDeviation=%2228%22%20flood-color=%22rgba(0,0,0,0.28)%22/%3E%0A%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width=%221600%22%20height=%22900%22%20fill=%22url(%23bg)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221380%22%20cy=%22140%22%20r=%22180%22%20fill=%22rgba(255,255,255,0.10)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%22180%22%20cy=%22760%22%20r=%22220%22%20fill=%22rgba(255,255,255,0.08)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221250%22%20cy=%22760%22%20r=%2290%22%20fill=%22rgba(255,255,255,0.12)%22/%3E%0A%20%20%20%20%3Crect%20x=%22120%22%20y=%22120%22%20rx=%2242%22%20ry=%2242%22%20width=%221360%22%20height=%22660%22%20fill=%22rgba(255,255,255,0.16)%22%20stroke=%22rgba(255,255,255,0.26)%22%20stroke-width=%223%22%20filter=%22url(%23shadow)%22/%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22285%22%20text-anchor=%22middle%22%20font-size=%22170%22%20font-family=%22Segoe%20UI%20Emoji,%20Apple%20Color%20Emoji,%20Noto%20Color%20Emoji%22%3E%F0%9F%94%90%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22430%22%20text-anchor=%22middle%22%20font-size=%2276%22%20font-weight=%22700%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22%23ffffff%22%3E%F0%9F%94%90%20%D0%91%D1%8E%D0%B4%D0%B6%D0%B5%D1%82%D0%BD%D1%8B%D0%B5%20%D0%B0%D1%81%D1%81%D0%B8%D0%B3%D0%BD%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22530%22%20text-anchor=%22middle%22%20font-size=%2240%22%20font-weight=%22500%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.92)%22%3E%D0%9B%D0%B8%D0%BC%D0%B8%D1%82%D1%8B%20%E2%80%A2%20%D0%A1%D0%BC%D0%B5%D1%82%D1%8B%20%E2%80%A2%20%D0%A4%D0%B8%D0%BD%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22655%22%20text-anchor=%22middle%22%20font-size=%2234%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.86)%22%3E%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%BA%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%83%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+                options: [
+                    { text: "Предельные объёмы финансирования", isOdd: false },
+                    { text: "Лимиты бюджетных обязательств", isOdd: false },
+                    { text: "🎯 План продаж фирмы", isOdd: true, explanation: "Внутренний документ бизнеса." },
+                    { text: "Сметные назначения", isOdd: false }
+                ]
+            },
+            {
+                theme: "📉 Дефицит и профицит",
+                difficulty: "hard",
+                image: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221600%22%20height=%22900%22%20viewBox=%220%200%201600%20900%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id=%22bg%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23991b1b%22/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23fb7185%22/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%3Cfilter%20id=%22shadow%22%20x=%22-20%25%22%20y=%22-20%25%22%20width=%22140%25%22%20height=%22140%25%22%3E%0A%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx=%220%22%20dy=%2218%22%20stdDeviation=%2228%22%20flood-color=%22rgba(0,0,0,0.28)%22/%3E%0A%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width=%221600%22%20height=%22900%22%20fill=%22url(%23bg)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221380%22%20cy=%22140%22%20r=%22180%22%20fill=%22rgba(255,255,255,0.10)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%22180%22%20cy=%22760%22%20r=%22220%22%20fill=%22rgba(255,255,255,0.08)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221250%22%20cy=%22760%22%20r=%2290%22%20fill=%22rgba(255,255,255,0.12)%22/%3E%0A%20%20%20%20%3Crect%20x=%22120%22%20y=%22120%22%20rx=%2242%22%20ry=%2242%22%20width=%221360%22%20height=%22660%22%20fill=%22rgba(255,255,255,0.16)%22%20stroke=%22rgba(255,255,255,0.26)%22%20stroke-width=%223%22%20filter=%22url(%23shadow)%22/%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22285%22%20text-anchor=%22middle%22%20font-size=%22170%22%20font-family=%22Segoe%20UI%20Emoji,%20Apple%20Color%20Emoji,%20Noto%20Color%20Emoji%22%3E%E2%9A%96%EF%B8%8F%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22430%22%20text-anchor=%22middle%22%20font-size=%2276%22%20font-weight=%22700%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22%23ffffff%22%3E%F0%9F%93%89%20%D0%94%D0%B5%D1%84%D0%B8%D1%86%D0%B8%D1%82%20%D0%B8%20%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D1%86%D0%B8%D1%82%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22530%22%20text-anchor=%22middle%22%20font-size=%2240%22%20font-weight=%22500%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.92)%22%3E%D0%91%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%20%D0%B4%D0%BE%D1%85%D0%BE%D0%B4%D0%BE%D0%B2%20%D0%B8%20%D1%80%D0%B0%D1%81%D1%85%D0%BE%D0%B4%D0%BE%D0%B2%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22655%22%20text-anchor=%22middle%22%20font-size=%2234%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.86)%22%3E%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%BA%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%83%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+                options: [
+                    { text: "Расходы > Доходы", isOdd: false },
+                    { text: "Необходимость кредитов", isOdd: false },
+                    { text: "🎉 Доходы > Расходы", isOdd: true, explanation: "Это ПРОФИЦИТ. Дефицит — это когда денег не хватает." },
+                    { text: "Рост госдолга", isOdd: false }
+                ]
+            },
+            {
+                theme: "🔄 Бюджетная классификация РФ",
+                difficulty: "expert",
+                image: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221600%22%20height=%22900%22%20viewBox=%220%200%201600%20900%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id=%22bg%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%220%25%22%20stop-color=%22%231e293b%22/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%230ea5e9%22/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%3Cfilter%20id=%22shadow%22%20x=%22-20%25%22%20y=%22-20%25%22%20width=%22140%25%22%20height=%22140%25%22%3E%0A%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx=%220%22%20dy=%2218%22%20stdDeviation=%2228%22%20flood-color=%22rgba(0,0,0,0.28)%22/%3E%0A%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width=%221600%22%20height=%22900%22%20fill=%22url(%23bg)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221380%22%20cy=%22140%22%20r=%22180%22%20fill=%22rgba(255,255,255,0.10)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%22180%22%20cy=%22760%22%20r=%22220%22%20fill=%22rgba(255,255,255,0.08)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221250%22%20cy=%22760%22%20r=%2290%22%20fill=%22rgba(255,255,255,0.12)%22/%3E%0A%20%20%20%20%3Crect%20x=%22120%22%20y=%22120%22%20rx=%2242%22%20ry=%2242%22%20width=%221360%22%20height=%22660%22%20fill=%22rgba(255,255,255,0.16)%22%20stroke=%22rgba(255,255,255,0.26)%22%20stroke-width=%223%22%20filter=%22url(%23shadow)%22/%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22285%22%20text-anchor=%22middle%22%20font-size=%22170%22%20font-family=%22Segoe%20UI%20Emoji,%20Apple%20Color%20Emoji,%20Noto%20Color%20Emoji%22%3E%F0%9F%97%82%EF%B8%8F%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22430%22%20text-anchor=%22middle%22%20font-size=%2276%22%20font-weight=%22700%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22%23ffffff%22%3E%F0%9F%94%84%20%D0%91%D1%8E%D0%B4%D0%B6%D0%B5%D1%82%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F%20%D0%A0%D0%A4%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22530%22%20text-anchor=%22middle%22%20font-size=%2240%22%20font-weight=%22500%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.92)%22%3E%D0%9A%D0%BE%D0%B4%D1%8B%20%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%D0%BE%D0%B2%20%D0%B1%D1%8E%D0%B4%D0%B6%D0%B5%D1%82%D0%B0%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22655%22%20text-anchor=%22middle%22%20font-size=%2234%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.86)%22%3E%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%BA%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%83%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+                options: [
+                    { text: "010 — Общегосударственные вопросы", isOdd: false },
+                    { text: "070 — Образование", isOdd: false },
+                    { text: "🎭 999 — Развлечения", isOdd: true, explanation: "Такого раздела в классификации РФ нет." },
+                    { text: "100 — Соцполитика", isOdd: false }
+                ]
+            },
+            {
+                theme: "📦 Казначейское сопровождение",
+                difficulty: "expert",
+                image: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221600%22%20height=%22900%22%20viewBox=%220%200%201600%20900%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id=%22bg%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%220%25%22%20stop-color=%22%234338ca%22/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%2338bdf8%22/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%3Cfilter%20id=%22shadow%22%20x=%22-20%25%22%20y=%22-20%25%22%20width=%22140%25%22%20height=%22140%25%22%3E%0A%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx=%220%22%20dy=%2218%22%20stdDeviation=%2228%22%20flood-color=%22rgba(0,0,0,0.28)%22/%3E%0A%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width=%221600%22%20height=%22900%22%20fill=%22url(%23bg)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221380%22%20cy=%22140%22%20r=%22180%22%20fill=%22rgba(255,255,255,0.10)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%22180%22%20cy=%22760%22%20r=%22220%22%20fill=%22rgba(255,255,255,0.08)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221250%22%20cy=%22760%22%20r=%2290%22%20fill=%22rgba(255,255,255,0.12)%22/%3E%0A%20%20%20%20%3Crect%20x=%22120%22%20y=%22120%22%20rx=%2242%22%20ry=%2242%22%20width=%221360%22%20height=%22660%22%20fill=%22rgba(255,255,255,0.16)%22%20stroke=%22rgba(255,255,255,0.26)%22%20stroke-width=%223%22%20filter=%22url(%23shadow)%22/%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22285%22%20text-anchor=%22middle%22%20font-size=%22170%22%20font-family=%22Segoe%20UI%20Emoji,%20Apple%20Color%20Emoji,%20Noto%20Color%20Emoji%22%3E%F0%9F%93%A6%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22430%22%20text-anchor=%22middle%22%20font-size=%2276%22%20font-weight=%22700%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22%23ffffff%22%3E%F0%9F%93%A6%20%D0%9A%D0%B0%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%B9%D1%81%D0%BA%D0%BE%D0%B5%20%D1%81%D0%BE%D0%BF%D1%80%D0%BE%D0%B2%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22530%22%20text-anchor=%22middle%22%20font-size=%2240%22%20font-weight=%22500%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.92)%22%3E%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D1%8C%20%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%B6%D0%B5%D0%B9%20%E2%80%A2%20%D0%9B%D0%B8%D1%86%D0%B5%D0%B2%D1%8B%D0%B5%20%D1%81%D1%87%D0%B5%D1%82%D0%B0%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22655%22%20text-anchor=%22middle%22%20font-size=%2234%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.86)%22%3E%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%BA%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%83%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+                options: [
+                    { text: "Лицевые счета в Казначействе", isOdd: false },
+                    { text: "Санкционирование расходов", isOdd: false },
+                    { text: "🎨 Самостоятельное распоряжение", isOdd: true, explanation: "Учреждения не могут тратить деньги без контроля Казначейства." },
+                    { text: "Контроль платежей", isOdd: false }
+                ]
+            },
+            {
+                theme: "⚖️ Бюджетный кодекс: принципы",
+                difficulty: "expert",
+                image: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221600%22%20height=%22900%22%20viewBox=%220%200%201600%20900%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id=%22bg%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%220%25%22%20stop-color=%22%2392400e%22/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23fbbf24%22/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%3Cfilter%20id=%22shadow%22%20x=%22-20%25%22%20y=%22-20%25%22%20width=%22140%25%22%20height=%22140%25%22%3E%0A%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx=%220%22%20dy=%2218%22%20stdDeviation=%2228%22%20flood-color=%22rgba(0,0,0,0.28)%22/%3E%0A%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width=%221600%22%20height=%22900%22%20fill=%22url(%23bg)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221380%22%20cy=%22140%22%20r=%22180%22%20fill=%22rgba(255,255,255,0.10)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%22180%22%20cy=%22760%22%20r=%22220%22%20fill=%22rgba(255,255,255,0.08)%22/%3E%0A%20%20%20%20%3Ccircle%20cx=%221250%22%20cy=%22760%22%20r=%2290%22%20fill=%22rgba(255,255,255,0.12)%22/%3E%0A%20%20%20%20%3Crect%20x=%22120%22%20y=%22120%22%20rx=%2242%22%20ry=%2242%22%20width=%221360%22%20height=%22660%22%20fill=%22rgba(255,255,255,0.16)%22%20stroke=%22rgba(255,255,255,0.26)%22%20stroke-width=%223%22%20filter=%22url(%23shadow)%22/%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22285%22%20text-anchor=%22middle%22%20font-size=%22170%22%20font-family=%22Segoe%20UI%20Emoji,%20Apple%20Color%20Emoji,%20Noto%20Color%20Emoji%22%3E%E2%9A%96%EF%B8%8F%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22430%22%20text-anchor=%22middle%22%20font-size=%2276%22%20font-weight=%22700%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22%23ffffff%22%3E%E2%9A%96%EF%B8%8F%20%D0%91%D1%8E%D0%B4%D0%B6%D0%B5%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BE%D0%B4%D0%B5%D0%BA%D1%81:%20%D0%BF%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF%D1%8B%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22530%22%20text-anchor=%22middle%22%20font-size=%2240%22%20font-weight=%22500%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.92)%22%3E%D0%95%D0%B4%D0%B8%D0%BD%D1%81%D1%82%D0%B2%D0%BE%20%E2%80%A2%20%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%E2%80%A2%20%D0%93%D0%BB%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C%3C/text%3E%0A%20%20%20%20%3Ctext%20x=%22800%22%20y=%22655%22%20text-anchor=%22middle%22%20font-size=%2234%22%20font-family=%22Roboto,%20Arial,%20sans-serif%22%20fill=%22rgba(255,255,255,0.86)%22%3E%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%BA%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%83%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+                options: [
+                    { text: "Единство системы", isOdd: false },
+                    { text: "Сбалансированность", isOdd: false },
+                    { text: "🎲 Свободное перераспределение", isOdd: true, explanation: "ЗАПРЕЩЕНО. Деньги имеют целевое назначение." },
+                    { text: "Гласность и прозрачность", isOdd: false }
+                ]
+            }
+        ];
+
+        // === 🖼️ КАРТИНКИ ДЛЯ ФИНАЛЬНОГО ЭКРАНА (3 уровня) ===
+        // 🔧 ЗАМЕНИТЕ URL НА СВОИ КАРТИНКИ!
+        const finalImages = {
+            tier1: {
+                // 0-8 правильных ответов
+                url: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+                caption: "📚 Продолжай учиться! Практика сделает тебя лучше.",
+                levelText: "🌱 Начинающий",
+                message: "Не переживай! Бюджетная система сложная. Попробуй ещё раз — с каждым разом будет лучше!",
+                messageColor: "#666"
+            },
+            tier2: {
+                // 9-10 правильных ответов
+                url: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80",
+                caption: "👍 Отличный результат! Ты хорошо разбираешься в теме.",
+                levelText: "🎓 Продвинутый",
+                message: "Отличный результат! Ты хорошо понимаешь принципы бюджетной классификации.",
+                messageColor: "var(--color-purple-dark)"
+            },
+            tier3: {
+                // 11-13 правильных ответов
+                url: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=800&q=80",
+                caption: "🏆 Идеально! Ты настоящий эксперт бюджетной системы!",
+                levelText: "💎 Эксперт",
+                message: "Великолепно! Ты разбираешься в бюджетной системе на профессиональном уровне!",
+                messageColor: "var(--color-success)",
+                isBold: true
+            }
+        };
+
+        let currentRound = 0;
+        let score = 0;
+        let selectedCard = null;
+        let gameActive = false;
+        const TOTAL_ROUNDS = 13;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            createStars();
+            setupEventListeners();
+        });
+
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 60; i++) {
+                const star = document.createElement('div');
+                const size = 1.5 + Math.random() * 3;
+                star.className = 'position-absolute rounded-circle';
+                star.style.cssText = `
+                    width: ${size}px; height: ${size}px;
+                    background: rgba(255, 255, 255, 0.7);
+                    left: ${Math.random() * 100}%; top: ${Math.random() * 100}%;
+                    opacity: ${0.3 + Math.random() * 0.7};
+                    animation: twinkle ${2 + Math.random() * 3}s infinite ease-in-out;
+                    animation-delay: ${Math.random() * 3}s;
+                `;
+                starsContainer.appendChild(star);
+            }
+        }
+
+        function setupEventListeners() {
+            document.getElementById('startBtn').addEventListener('click', startGame);
+            document.getElementById('nextBtn').addEventListener('click', nextRound);
+            document.getElementById('restartBtn').addEventListener('click', restartGame);
+            document.getElementById('backToStartBtn').addEventListener('click', restartGame);
+            document.getElementById('resetGame').addEventListener('click', (e) => { e.preventDefault(); restartGame(); });
+            document.getElementById('modalNextBtn').addEventListener('click', () => { setTimeout(nextRound, 200); });
+        }
+
+        function startGame() {
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+            currentRound = 0;
+            score = 0;
+            updateScore();
+            loadRound();
+            gameActive = true;
+        }
+
+        function loadRound() {
+            if (currentRound >= TOTAL_ROUNDS) { endGame(); return; }
+
+            const round = gameData[currentRound];
+            document.getElementById('roundTheme').textContent = `📊 ${round.theme}`;
+            document.getElementById('round').textContent = currentRound + 1;
+
+            const badge = document.getElementById('difficultyBadge');
+            badge.textContent = getDifficultyLabel(round.difficulty).replace(/[🟢🔴🔵] /g, '');
+            badge.className = `difficulty-badge difficulty-${round.difficulty}`;
+
+            // Настройка карусели
+            const carouselInner = document.getElementById('carouselInner');
+            carouselInner.innerHTML = `
+                <div class="carousel-item active">
+                    <img src="${round.image}" class="d-block w-100" alt="Image for ${round.theme}">
+                </div>
+            `;
+            const carouselElement = document.getElementById('gameCarousel');
+            const carousel = bootstrap.Carousel.getInstance(carouselElement) || new bootstrap.Carousel(carouselElement);
+            carousel.to(0);
+
+            const container = document.getElementById('cardsContainer');
+            container.innerHTML = '';
+            document.getElementById('nextBtn').classList.add('hidden', 'd-none');
+            selectedCard = null;
+
+            const shuffled = [...round.options].sort(() => Math.random() - 0.5);
+
+            shuffled.forEach((option, index) => {
+                const col = document.createElement('div');
+                col.className = 'col-12 col-md-6 col-lg-3';
+                col.innerHTML = `
+                    <div class="card game-card shadow-sm border-0 h-100" 
+                         data-index="${index}" data-is-odd="${option.isOdd}">
+                        <div class="card-body d-flex align-items-center justify-content-center p-4">
+                            <span>${option.text}</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(col);
+            });
+
+            document.querySelectorAll('.game-card').forEach(card => {
+                card.addEventListener('click', handleCardClick);
+            });
+        }
+
+        function getDifficultyLabel(diff) {
+            const labels = { 'easy': '🟢 Легко', 'medium': '🟡 Средне', 'hard': '🔴 Сложно', 'expert': '🔵 Эксперт' };
+            return labels[diff] || diff;
+        }
+
+        function handleCardClick(e) {
+            if (!gameActive || selectedCard) return;
+            const card = e.currentTarget.closest('.game-card');
+            if (!card) return;
+
+            selectedCard = card;
+            const isOdd = card.dataset.isOdd === 'true';
+            const round = gameData[currentRound];
+
+            document.querySelectorAll('.game-card').forEach(c => {
+                c.style.pointerEvents = 'none';
+                if (c.dataset.isOdd === 'true') {
+                    c.classList.add('correct');
+                    c.style.background = 'linear-gradient(135deg, #28A745, #20C997)';
+                    c.style.color = 'white';
+                    c.style.borderColor = '#28A745';
+                }
+            });
+
+            if (isOdd) {
+                card.classList.add('correct');
+                card.style.background = 'linear-gradient(135deg, #28A745, #20C997)';
+                card.style.color = 'white';
+                card.style.borderColor = '#28A745';
+                score++;
+                updateScore();
+                showModal(true, round.options.find(o => o.isOdd).explanation);
+            } else {
+                card.classList.add('incorrect');
+                card.style.background = 'linear-gradient(135deg, #DC3545, #FF6B6B)';
+                card.style.color = 'white';
+                card.style.borderColor = '#DC3545';
+                showModal(false, round.options.find(o => o.isOdd).explanation);
+            }
+        }
+
+        function showModal(isCorrect, explanation) {
+            const modal = new bootstrap.Modal(document.getElementById('explanationModal'));
+            const modalTitle = document.getElementById('modalTitle');
+            const modalHeader = document.getElementById('modalHeader');
+            const modalExplanation = document.getElementById('modalExplanation');
+            const modalFeedback = document.getElementById('modalFeedback');
+
+            if (isCorrect) {
+                modalTitle.textContent = '✅ Отлично!';
+                modalHeader.style.background = '#D4EDDA';
+                modalHeader.style.borderBottomColor = '#28A745';
+                modalFeedback.className = 'alert alert-success mb-0';
+                modalFeedback.textContent = '+1 очко!';
+            } else {
+                modalTitle.textContent = '❌ Ошибка!';
+                modalHeader.style.background = '#F8D7DA';
+                modalHeader.style.borderBottomColor = '#DC3545';
+                modalFeedback.className = 'alert alert-warning mb-0';
+                modalFeedback.textContent = 'Запомни объяснение.';
+            }
+
+            modalFeedback.style.display = 'block';
+            modalExplanation.innerHTML = `<strong>Почему?</strong><br><br>${explanation}`;
+            modal.show();
+        }
+
+        function nextRound() {
+            currentRound++;
+            if (currentRound < TOTAL_ROUNDS) { loadRound(); gameActive = true; }
+            else { endGame(); }
+        }
+
+        // === 🏆 ЗАВЕРШЕНИЕ ИГРЫ С КАРТИНКАМИ (3 уровня: 0-8 / 9-10 / 11-13) ===
+        function endGame() {
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+            document.getElementById('finalScore').textContent = score;
+
+            // 🔥 ЛОГИКА: 0-8 / 9-10 / 11-13
+            let imageCategory;
+
+            if (score <= 8) {
+                // 0-8 правильных ответов
+                imageCategory = 'tier1';
+            } else if (score <= 10) {
+                // 9-10 правильных ответов
+                imageCategory = 'tier2';
+            } else {
+                // 11-13 правильных ответов
+                imageCategory = 'tier3';
+            }
+
+            // Получаем данные для отображения
+            const resultData = finalImages[imageCategory];
+
+            // Обновляем уровень и сообщение
+            const level = document.getElementById('finalLevel');
+            const message = document.getElementById('resultMessage');
+
+            level.textContent = resultData.levelText;
+            message.textContent = resultData.message;
+            message.style.color = resultData.messageColor;
+
+            if (resultData.isBold) {
+                message.classList.add('fw-bold');
+            } else {
+                message.classList.remove('fw-bold');
+            }
+
+            // Показываем соответствующую картинку
+            showFinalImages(imageCategory);
+
+            gameActive = false;
+        }
+
+        // === 🖼️ ФУНКЦИЯ ОТОБРАЖЕНИЯ ФИНАЛЬНЫХ КАРТИНОК ===
+        function showFinalImages(category) {
+            const container = document.getElementById('finalImagesContainer');
+            const imageData = finalImages[category];
+
+            container.innerHTML = `
+                <div class="col-12">
+                    <div class="final-image-block">
+                        <img src="${imageData.url}" alt="Result image">
+                        <div class="final-image-caption">${imageData.caption}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function restartGame() {
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+            currentRound = 0;
+            score = 0;
+            updateScore();
+            gameActive = false;
+        }
+
+        function updateScore() {
+            document.getElementById('score').textContent = score;
+        }
+    </script>
+</body>
+
+</html>
